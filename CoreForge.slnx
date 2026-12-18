@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="../ProcessorSimulation/ProcessorSimulation/ProcessorSimulation.vcxproj" Id="2acb4f06-bcd5-415a-8344-363891084e0f" />
+  <Project Path="../UniversalProcessorStudio/UniversalProcessorStudio/UniversalProcessorStudio.vcxproj" Id="6d583573-0b35-47b6-99d7-ddcdc526b797" />
+</Solution>
