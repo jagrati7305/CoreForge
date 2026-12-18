@@ -1,0 +1,6 @@
+#pragma once
+#include <cstdint>
+
+using BYTE = unsigned char;
+using WORD = unsigned short;
+using u32 = unsigned int;

@@ -1,0 +1,8 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="../UniversalProcessorStudio/UniversalProcessorStudio/UniversalProcessorStudio.vcxproj" />
+  <Project Path="ProcessorSimulation/ProcessorSimulation.vcxproj" />
+</Solution>

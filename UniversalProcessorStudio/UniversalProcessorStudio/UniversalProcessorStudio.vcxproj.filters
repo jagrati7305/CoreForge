@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="6502">
+      <UniqueIdentifier>{70390575-f71f-4aa1-8d52-cf76f09f44fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6502\header">
+      <UniqueIdentifier>{db220120-41b3-4ab8-be77-7fbec848ab0e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6502\src">
+      <UniqueIdentifier>{943e235c-0b1f-4296-8f78-834d82a22a55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6502\src\Instructions">
+      <UniqueIdentifier>{bd672ea5-3fb5-47b9-bd09-99761ff64080}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="6502\header\Instructions">
+      <UniqueIdentifier>{cb3ef883-b7be-47cd-bdbf-81a85c2fb53d}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>6502\src</Filter>
+    </ClCompile>
+    <ClCompile Include="memory.cpp">
+      <Filter>6502\src</Filter>
+    </ClCompile>
+    <ClCompile Include="CPU.cpp">
+      <Filter>6502\src</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadStore.cpp">
+      <Filter>6502\src\Instructions</Filter>
+    </ClCompile>
+    <ClCompile Include="Jump&amp;Call.cpp">
+      <Filter>6502\src\Instructions</Filter>
+    </ClCompile>
+    <ClCompile Include="Logical_Instruction.cpp">
+      <Filter>6502\src\Instructions</Filter>
+    </ClCompile>
+    <ClCompile Include="Inc&amp;Dec.cpp">
+      <Filter>6502\src\Instructions</Filter>
+    </ClCompile>
+    <ClCompile Include="Shift.cpp">
+      <Filter>6502\src\Instructions</Filter>
+    </ClCompile>
+    <ClCompile Include="RegisterTransfer.cpp">
+      <Filter>6502\src\Instructions</Filter>
+    </ClCompile>
+    <ClCompile Include="StatusFlag.cpp">
+      <Filter>6502\src\Instructions</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Types.h">
+      <Filter>6502\header</Filter>
+    </ClInclude>
+    <ClInclude Include="Memory.h">
+      <Filter>6502\header</Filter>
+    </ClInclude>
+    <ClInclude Include="LoadStore.h">
+      <Filter>6502\header\Instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="CPU.h">
+      <Filter>6502\header</Filter>
+    </ClInclude>
+    <ClInclude Include="Jump&amp;Call.h">
+      <Filter>6502\header\Instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="Instructions.h">
+      <Filter>6502\header</Filter>
+    </ClInclude>
+    <ClInclude Include="Logical_Instruction.h">
+      <Filter>6502\header\Instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc&amp;Dec.h">
+      <Filter>6502\header\Instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="Shift.h">
+      <Filter>6502\header\Instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="RegisterTransfer.h">
+      <Filter>6502\header\Instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="StatusFlag.h">
+      <Filter>6502\header\Instructions</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+</Project>
