@@ -3,16 +3,12 @@
   <ItemGroup>
     <ClCompile Include="test.cpp" />
     <ClCompile Include="pch.cpp" />
-    <ClCompile Include="LDATests.cpp">
-      <Filter>LoadStoreTests</Filter>
-    </ClCompile>
+    <ClCompile Include="LoadStoreTests\LDATests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
-    <Filter Include="LoadStoreTests">
-      <UniqueIdentifier>{1e0e6852-f95d-4d14-b50c-284ffc5e1bb1}</UniqueIdentifier>
-    </Filter>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>

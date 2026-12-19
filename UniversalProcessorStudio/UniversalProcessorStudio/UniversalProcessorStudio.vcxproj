@@ -139,32 +139,32 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="CPU.cpp" />
-    <ClCompile Include="Inc&amp;Dec.cpp" />
-    <ClCompile Include="Jump&amp;Call.cpp" />
-    <ClCompile Include="LoadStore.cpp" />
-    <ClCompile Include="Logical_Instruction.cpp" />
-    <ClCompile Include="main.cpp" />
-    <ClCompile Include="memory.cpp" />
-    <ClCompile Include="RegisterTransfer.cpp" />
-    <ClCompile Include="Shift.cpp" />
-    <ClCompile Include="StatusFlag.cpp" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="CPU.h" />
-    <ClInclude Include="Inc&amp;Dec.h" />
-    <ClInclude Include="Instructions.h" />
-    <ClInclude Include="Jump&amp;Call.h" />
-    <ClInclude Include="LoadStore.h" />
-    <ClInclude Include="Logical_Instruction.h" />
-    <ClInclude Include="Memory.h" />
-    <ClInclude Include="RegisterTransfer.h" />
-    <ClInclude Include="Shift.h" />
-    <ClInclude Include="StatusFlag.h" />
-    <ClInclude Include="Types.h" />
-  </ItemGroup>
-  <ItemGroup>
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Src\CPU.cpp" />
+    <ClCompile Include="Src\Instruction\Inc&amp;Dec.cpp" />
+    <ClCompile Include="Src\Instruction\Jump&amp;Call.cpp" />
+    <ClCompile Include="Src\Instruction\LoadStore.cpp" />
+    <ClCompile Include="Src\Instruction\Logical_Instruction.cpp" />
+    <ClCompile Include="Src\Instruction\RegisterTransfer.cpp" />
+    <ClCompile Include="Src\Instruction\Shift.cpp" />
+    <ClCompile Include="Src\Instruction\StatusFlag.cpp" />
+    <ClCompile Include="Src\main.cpp" />
+    <ClCompile Include="Src\memory.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Header\CPU.h" />
+    <ClInclude Include="Header\Instructions.h" />
+    <ClInclude Include="Header\Instruction\Inc&amp;Dec.h" />
+    <ClInclude Include="Header\Instruction\Jump&amp;Call.h" />
+    <ClInclude Include="Header\Instruction\LoadStore.h" />
+    <ClInclude Include="Header\Instruction\Logical_Instruction.h" />
+    <ClInclude Include="Header\Instruction\RegisterTransfer.h" />
+    <ClInclude Include="Header\Instruction\Shift.h" />
+    <ClInclude Include="Header\Instruction\StatusFlag.h" />
+    <ClInclude Include="Header\Memory.h" />
+    <ClInclude Include="Header\Types.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
