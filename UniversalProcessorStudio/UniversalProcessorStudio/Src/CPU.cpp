@@ -1,11 +1,11 @@
-#include "CPU.h"
-#include "LoadStore.h"
-#include "RegisterTransfer.h"
-#include "Logical_Instruction.h"
-#include "Jump&Call.h"
-#include "Inc&Dec.h"
-#include "Shift.h"
-#include "StatusFlag.h"
+#include "../Header/CPU.h"
+#include "../Header/Instruction/LoadStore.h"
+#include "../Header/Instruction/RegisterTransfer.h"
+#include "../Header/Instruction/Jump&Call.h"
+#include "../Header/Instruction/Inc&Dec.h"
+#include "../Header/Instruction/Logical_Instruction.h"
+#include "../Header/Instruction/StatusFlag.h"
+#include "../Header/Instruction/Shift.h"
 #include <cstdio>
 
 void cpu::Reset(mem& memory)

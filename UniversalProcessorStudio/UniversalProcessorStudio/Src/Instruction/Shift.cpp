@@ -1,4 +1,5 @@
-#include "Shift.h"
+#include "../../Header/Instruction/Shift.h"
+#include "../../Header/CPU.h"
 
 void ASLAccumulator(cpu& CPU, u32& Cycles, mem& memory)
 {

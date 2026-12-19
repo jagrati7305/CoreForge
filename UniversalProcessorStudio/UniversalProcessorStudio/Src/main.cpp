@@ -1,9 +1,9 @@
 
 #include <cstdio>
 
-#include "CPU.h"
-#include "Memory.h"
-#include "Instructions.h"
+#include "../Header/CPU.h"
+#include "../Header/Memory.h"
+#include "../Header/Instructions.h"
 
 int main()
 {

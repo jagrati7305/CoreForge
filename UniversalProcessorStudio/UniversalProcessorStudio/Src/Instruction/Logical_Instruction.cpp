@@ -1,5 +1,5 @@
-#include "Logical_Instruction.h"
-#include "CPU.h"
+#include "../../Header/Instruction/Logical_Instruction.h"
+#include "../../Header/CPU.h"
 
 // And Instruction
 

@@ -1,5 +1,5 @@
 #pragma once
-#include "CPU.h"
+#include "../CPU.h"
 
 void CLC(cpu& CPU, u32& Cycles);
 void CLD(cpu& CPU, u32& Cycles);

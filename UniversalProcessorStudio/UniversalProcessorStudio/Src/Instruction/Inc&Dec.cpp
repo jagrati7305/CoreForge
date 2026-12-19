@@ -1,4 +1,4 @@
-#include "Inc&Dec.h"
+#include "../../Header/Instruction/Inc&Dec.h"
 
 void INCZeroPage(cpu& CPU, u32& Cycles, mem& memory)
 {

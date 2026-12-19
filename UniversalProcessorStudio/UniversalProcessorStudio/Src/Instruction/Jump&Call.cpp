@@ -1,5 +1,5 @@
-#include "Jump&Call.h"
-#include "CPU.h"
+#include "../../Header/Instruction/Jump&Call.h"
+#include "../../Header/CPU.h"
 
 void JMPAbsolute(cpu& CPU, u32& Cycles, mem& memory)
 {

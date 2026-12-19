@@ -1,5 +1,5 @@
 #pragma once
-#include "./CPU.h"
+#include "../CPU.h"
 
 // AND instruction
 void ANDImmediate(cpu& CPU, u32& Cycles, mem& memory);

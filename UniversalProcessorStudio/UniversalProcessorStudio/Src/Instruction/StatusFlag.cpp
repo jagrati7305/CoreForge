@@ -1,4 +1,5 @@
-#include "StatusFlag.h"
+#include "../../Header/Instruction/StatusFlag.h"
+#include "../../Header/CPU.h"
 
 void CLC(cpu& CPU, u32& Cycles) {
 	CPU.C = 0;

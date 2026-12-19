@@ -1,6 +1,6 @@
 #pragma once
 
-#include "CPU.h"
+#include "../CPU.h"
 
 void INCZeroPage(cpu& CPU, u32& Cycles, mem& memory);
 void INCZeroPageX(cpu& CPU, u32& Cycles, mem& memory);

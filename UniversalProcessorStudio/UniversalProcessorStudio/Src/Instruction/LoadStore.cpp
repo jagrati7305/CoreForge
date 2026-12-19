@@ -1,5 +1,5 @@
-#include "LoadStore.h"
-#include "CPU.h"
+#include "../../Header/Instruction/LoadStore.h"
+#include "../../Header/CPU.h"
 
 // Load Accumulator Instructions
 void LDAImmediate(cpu& CPU, u32& Cycles, mem& memory)

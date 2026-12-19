@@ -1,5 +1,5 @@
 #pragma once
-#include "CPU.h"
+#include "../CPU.h"
 
 void TAX(cpu& CPU, u32& Cycles);
 void TAY(cpu& CPU, u32& Cycles);

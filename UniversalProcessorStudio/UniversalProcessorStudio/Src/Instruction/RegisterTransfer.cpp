@@ -1,4 +1,5 @@
-#include "RegisterTransfer.h"
+#include "../../Header/Instruction/RegisterTransfer.h"
+#include "../../Header/CPU.h"
 
 void TAX(cpu& CPU, u32& Cycles)
 {

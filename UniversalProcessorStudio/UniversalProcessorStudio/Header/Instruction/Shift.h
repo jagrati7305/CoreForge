@@ -1,5 +1,5 @@
 #pragma once
-#include "./CPU.h"
+#include "../CPU.h"
 
 void ASLAccumulator(cpu& CPU, u32& Cycles, mem& memory);
 void ASLZeroPage(cpu& CPU, u32& Cycles, mem& memory);

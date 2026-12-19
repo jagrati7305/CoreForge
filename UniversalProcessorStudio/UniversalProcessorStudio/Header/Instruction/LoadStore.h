@@ -1,6 +1,6 @@
 #pragma once
 
-#include "./CPU.h"
+#include "../CPU.h"
 
 // Load Instructions
 void LDAImmediate(cpu& CPU, u32& Cycles, mem& memory);

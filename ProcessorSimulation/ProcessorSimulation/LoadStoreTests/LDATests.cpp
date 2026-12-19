@@ -1,5 +1,5 @@
-#include "pch.h"
-#include "CPU.h"
+#include "../pch.h"
+#include "../../../UniversalProcessorStudio/UniversalProcessorStudio/Header/CPU.h"
 
 class TEST : public testing::Test
 {
