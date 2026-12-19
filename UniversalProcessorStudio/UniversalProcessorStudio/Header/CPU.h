@@ -23,15 +23,15 @@ struct cpu
 	// CPU Functions
 	void Reset(mem& memory);
 
-	BYTE FetchByte(u32& Cycles, mem& memory);
+	BYTE FetchByte(s32& Cycles, mem& memory);
 
-	WORD FetchWord(u32& Cycles, mem& memory);
+	WORD FetchWord(s32& Cycles, mem& memory);
 
-	BYTE ReadByte_ZeroPage(u32& Cycles, mem& memory, BYTE Address);
+	BYTE ReadByte_ZeroPage(s32& Cycles, mem& memory, BYTE Address);
 
-	BYTE ReadByte_Absolute(u32& Cycles, mem& memory, WORD Address);
+	BYTE ReadByte_Absolute(s32& Cycles, mem& memory, WORD Address);
 
-	void Execute(u32 Cycles, mem& memory);
+	s32 Execute(s32 Cycles, mem& memory);
 
 	// Load Status Flags
 	void SetStatus_ZN();

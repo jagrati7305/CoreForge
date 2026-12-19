@@ -1,13 +1,13 @@
 #include "../../Header/Instruction/Jump&Call.h"
 #include "../../Header/CPU.h"
 
-void JMPAbsolute(cpu& CPU, u32& Cycles, mem& memory)
+void JMPAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD Address = CPU.FetchWord(Cycles, memory);
 	CPU.PC = Address;
 }
 
-void JSRAbsolute(cpu& CPU, u32& Cycles, mem& memory)
+void JSRAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD SubroutineAddress = CPU.FetchWord(Cycles, memory);
 	// Push the return address onto the stack

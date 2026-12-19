@@ -12,4 +12,7 @@ struct mem
     BYTE operator[](u32 Address) const;
 
     BYTE& operator[](u32 Address);
+
+    void WriteWord(WORD Value, u32 Address, s32& Cycles);
+
 };

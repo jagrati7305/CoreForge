@@ -1,6 +1,6 @@
 #include "../../Header/Instruction/Inc&Dec.h"
 
-void INCZeroPage(cpu& CPU, u32& Cycles, mem& memory)
+void INCZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
@@ -9,7 +9,7 @@ void INCZeroPage(cpu& CPU, u32& Cycles, mem& memory)
 	CPU.SetStatus_ZN();
 }
 
-void INCZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
+void INCZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	ZeroPageAddress = ZeroPageAddress + CPU.X;
@@ -19,7 +19,7 @@ void INCZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
 	CPU.SetStatus_ZN();
 }
 
-void INCAbsolute(cpu& CPU, u32& Cycles, mem& memory)
+void INCAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
@@ -28,7 +28,7 @@ void INCAbsolute(cpu& CPU, u32& Cycles, mem& memory)
 	CPU.SetStatus_ZN();
 }
 
-void INCAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
+void INCAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	AbsoluteAddress = AbsoluteAddress + CPU.X;
@@ -38,21 +38,21 @@ void INCAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
 	CPU.SetStatus_ZN();
 }
 
-void INX(cpu& CPU, u32& Cycles, mem& memory)
+void INX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	CPU.X++;
 	Cycles--;
 	CPU.SetStatus_ZN();
 }
 
-void INY(cpu& CPU, u32& Cycles, mem& memory)
+void INY(cpu& CPU, s32& Cycles, mem& memory)
 {
 	CPU.Y++;
 	Cycles--;
 	CPU.SetStatus_ZN();
 }
 
-void DECZeroPage(cpu& CPU, u32& Cycles, mem& memory)
+void DECZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
@@ -61,7 +61,7 @@ void DECZeroPage(cpu& CPU, u32& Cycles, mem& memory)
 	CPU.SetStatus_ZN();
 }
 
-void DECZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
+void DECZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	ZeroPageAddress = ZeroPageAddress + CPU.X;
@@ -71,7 +71,7 @@ void DECZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
 	CPU.SetStatus_ZN();
 }
 
-void DECAbsolute(cpu& CPU, u32& Cycles, mem& memory)
+void DECAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
@@ -80,7 +80,7 @@ void DECAbsolute(cpu& CPU, u32& Cycles, mem& memory)
 	CPU.SetStatus_ZN();
 }
 
-void DECAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
+void DECAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	AbsoluteAddress = AbsoluteAddress + CPU.X;
@@ -90,14 +90,14 @@ void DECAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
 	CPU.SetStatus_ZN();
 }
 
-void DEX(cpu& CPU, u32& Cycles, mem& memory)
+void DEX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	CPU.X--;
 	Cycles--;
 	CPU.SetStatus_ZN();
 }
 
-void DEY(cpu& CPU, u32& Cycles, mem& memory)
+void DEY(cpu& CPU, s32& Cycles, mem& memory)
 {
 	CPU.Y--;
 	Cycles--;

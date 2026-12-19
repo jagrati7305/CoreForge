@@ -1,7 +1,7 @@
 #include "../../Header/Instruction/Shift.h"
 #include "../../Header/CPU.h"
 
-void ASLAccumulator(cpu& CPU, u32& Cycles, mem& memory)
+void ASLAccumulator(cpu& CPU, s32& Cycles, mem& memory)
 {
 	// Shift the accumulator left by 1 bit
 	CPU.C = (CPU.A & 0x80) >> 7; // Set carry flag on the leftmost bit
@@ -10,7 +10,7 @@ void ASLAccumulator(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ASLZeroPage(cpu& CPU, u32& Cycles, mem& memory)
+void ASLZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
@@ -21,7 +21,7 @@ void ASLZeroPage(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ASLZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
+void ASLZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	ZeroPageAddress = (ZeroPageAddress + CPU.X) & 0xFF; 
@@ -34,7 +34,7 @@ void ASLZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ASLAbsolute(cpu& CPU, u32& Cycles, mem& memory)
+void ASLAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
@@ -45,7 +45,7 @@ void ASLAbsolute(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ASLAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
+void ASLAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	AbsoluteAddress += CPU.X; // Add the X register to the absolute address
@@ -57,7 +57,7 @@ void ASLAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void LSRAccumulator(cpu& CPU, u32& Cycles, mem& memory)
+void LSRAccumulator(cpu& CPU, s32& Cycles, mem& memory)
 {
 	CPU.C = CPU.A & 0x01; // Set carry flag on the rightmost bit
 	CPU.A >>= 1;          // Shift right
@@ -65,7 +65,7 @@ void LSRAccumulator(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void LSRZeroPage(cpu& CPU, u32& Cycles, mem& memory)
+void LSRZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
@@ -76,7 +76,7 @@ void LSRZeroPage(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void LSRZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
+void LSRZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	ZeroPageAddress = (ZeroPageAddress + CPU.X) & 0xFF; // Add X register and wrap around
@@ -88,7 +88,7 @@ void LSRZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void LSRAbsolute(cpu& CPU, u32& Cycles, mem& memory)
+void LSRAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
@@ -99,7 +99,7 @@ void LSRAbsolute(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void LSRAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
+void LSRAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	AbsoluteAddress += CPU.X; // Add the X register to the absolute address
@@ -111,7 +111,7 @@ void LSRAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ROLAccumulator(cpu& CPU, u32& Cycles, mem& memory)
+void ROLAccumulator(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE OldCarry = CPU.C;
 	CPU.C = (CPU.A & 0x80) >> 7; // Set carry flag on the leftmost bit
@@ -120,7 +120,7 @@ void ROLAccumulator(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ROLZeroPage(cpu& CPU, u32& Cycles, mem& memory)
+void ROLZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
@@ -132,7 +132,7 @@ void ROLZeroPage(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ROLZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
+void ROLZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	ZeroPageAddress = (ZeroPageAddress + CPU.X) & 0xFF; // Add X register and wrap around
@@ -145,7 +145,7 @@ void ROLZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ROLAbsolute(cpu& CPU, u32& Cycles, mem& memory)
+void ROLAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
@@ -157,7 +157,7 @@ void ROLAbsolute(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void ROLAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
+void ROLAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	AbsoluteAddress += CPU.X; // Add the X register to the absolute address
@@ -170,7 +170,7 @@ void ROLAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void RORAccumulator(cpu& CPU, u32& Cycles, mem& memory)
+void RORAccumulator(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE OldCarry = CPU.C;
 	CPU.C = CPU.A & 0x01; // Set carry flag on the rightmost bit
@@ -179,7 +179,7 @@ void RORAccumulator(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void RORZeroPage(cpu& CPU, u32& Cycles, mem& memory)
+void RORZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
@@ -191,7 +191,7 @@ void RORZeroPage(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void RORZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
+void RORZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	ZeroPageAddress = (ZeroPageAddress + CPU.X) & 0xFF; // Add X register and wrap around
@@ -204,7 +204,7 @@ void RORZeroPageX(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void RORAbsolute(cpu& CPU, u32& Cycles, mem& memory)
+void RORAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
@@ -216,7 +216,7 @@ void RORAbsolute(cpu& CPU, u32& Cycles, mem& memory)
 	Cycles--;
 }
 
-void RORAbsoluteX(cpu& CPU, u32& Cycles, mem& memory)
+void RORAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
 	WORD AbsoluteAddress = CPU.FetchWord(Cycles, memory);
 	AbsoluteAddress += CPU.X; // Add the X register to the absolute address

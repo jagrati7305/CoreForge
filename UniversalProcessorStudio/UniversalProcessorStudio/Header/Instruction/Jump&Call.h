@@ -2,5 +2,5 @@
 
 #include "../CPU.h"
 
-void JMPAbsolute(cpu& CPU, u32& Cycles, mem& memory);
-void JSRAbsolute(cpu& CPU, u32& Cycles, mem& memory);
+void JMPAbsolute(cpu& CPU, s32& Cycles, mem& memory);
+void JSRAbsolute(cpu& CPU, s32& Cycles, mem& memory);

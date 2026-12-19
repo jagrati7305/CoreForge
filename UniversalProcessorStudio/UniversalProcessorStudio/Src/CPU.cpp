@@ -20,7 +20,7 @@ void cpu::Reset(mem& memory)
     memory.Initialise();
 }
 
-BYTE cpu::FetchByte(u32& Cycles, mem& memory)
+BYTE cpu::FetchByte(s32& Cycles, mem& memory)
 {
     BYTE Data = memory[PC];
 
@@ -30,7 +30,7 @@ BYTE cpu::FetchByte(u32& Cycles, mem& memory)
     return Data;
 }
 
-WORD cpu::FetchWord(u32& Cycles, mem& memory)
+WORD cpu::FetchWord(s32& Cycles, mem& memory)
 {
     BYTE LowerByte = FetchByte(Cycles, memory);
     BYTE HigherByte = FetchByte(Cycles, memory);
@@ -38,7 +38,7 @@ WORD cpu::FetchWord(u32& Cycles, mem& memory)
     return (static_cast<WORD>(HigherByte) << 8) | LowerByte;
 }
 
-BYTE cpu::ReadByte_ZeroPage(u32& Cycles, mem& memory, BYTE Address)
+BYTE cpu::ReadByte_ZeroPage(s32& Cycles, mem& memory, BYTE Address)
 {
     BYTE Data = memory[Address];
 
@@ -47,7 +47,7 @@ BYTE cpu::ReadByte_ZeroPage(u32& Cycles, mem& memory, BYTE Address)
     return Data;
 }
 
-BYTE cpu::ReadByte_Absolute(u32& Cycles, mem& memory, WORD Address)
+BYTE cpu::ReadByte_Absolute(s32& Cycles, mem& memory, WORD Address)
 {
     BYTE Data = memory[Address];
 
@@ -62,8 +62,9 @@ void cpu::SetStatus_ZN()
     N = (A & 0b10000000) != 0;
 }
 
-void cpu::Execute(u32 Cycles, mem& memory)
+s32 cpu::Execute(s32 Cycles, mem& memory)
 {
+	s32 CyclesRequested = Cycles;
     while (Cycles > 0)
     {
         BYTE Instruction = FetchByte(Cycles, memory);
@@ -457,8 +458,10 @@ void cpu::Execute(u32 Cycles, mem& memory)
 				break;
             default:
                 printf("Instruction not allowed");
+				throw - 1;
                 break;
         }
     }
+	return CyclesRequested - Cycles;
 }           
            
