@@ -34,5 +34,5 @@ struct cpu
 	s32 Execute(s32 Cycles, mem& memory);
 
 	// Load Status Flags
-	void SetStatus_ZN();
+	void SetStatus_ZN(BYTE Value);
  };

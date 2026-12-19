@@ -4,6 +4,8 @@
     <ClCompile Include="test.cpp" />
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="LoadStoreTests\LDATests.cpp" />
+    <ClCompile Include="LoadStoreTests\LDXTests.cpp" />
+    <ClCompile Include="LoadStoreTests\LDYTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />

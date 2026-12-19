@@ -7,7 +7,7 @@ void ANDImmediate(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE Value = CPU.FetchByte(Cycles, memory);
 	CPU.A = CPU.A & Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ANDZeroPage(cpu& CPU, s32& Cycles, mem& memory)
@@ -15,7 +15,7 @@ void ANDZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.A = CPU.A & Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ANDZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
@@ -25,7 +25,7 @@ void ANDZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.A = CPU.A & Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ANDAbsolute(cpu& CPU, s32& Cycles, mem& memory)
@@ -33,7 +33,7 @@ void ANDAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 	WORD Address = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A & Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ANDAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
@@ -43,7 +43,7 @@ void ANDAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A & Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ANDAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
@@ -53,7 +53,7 @@ void ANDAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A & Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 // EOR Instruction
@@ -62,7 +62,7 @@ void EORImmediate(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE Value = CPU.FetchByte(Cycles, memory);
 	CPU.A = CPU.A ^ Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void EORZeroPage(cpu& CPU, s32& Cycles, mem& memory)
@@ -70,7 +70,7 @@ void EORZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.A = CPU.A ^ Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void EORZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
@@ -80,7 +80,7 @@ void EORZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.A = CPU.A ^ Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void EORAbsolute(cpu& CPU, s32& Cycles, mem& memory)
@@ -88,7 +88,7 @@ void EORAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 	WORD Address = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A ^ Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void EORAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
@@ -98,7 +98,7 @@ void EORAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A ^ Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void EORAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
@@ -108,7 +108,7 @@ void EORAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A ^ Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 // ORA Instruction
@@ -116,7 +116,7 @@ void ORAImmediate(cpu& CPU, s32& Cycles, mem& memory)
 {
 	BYTE Value = CPU.FetchByte(Cycles, memory);
 	CPU.A = CPU.A | Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ORAZeroPage(cpu& CPU, s32& Cycles, mem& memory)
@@ -124,7 +124,7 @@ void ORAZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.A = CPU.A | Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ORAZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
@@ -134,7 +134,7 @@ void ORAZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.A = CPU.A | Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ORAAbsolute(cpu& CPU, s32& Cycles, mem& memory)
@@ -142,7 +142,7 @@ void ORAAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 	WORD Address = CPU.FetchWord(Cycles, memory);
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A | Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ORAAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
@@ -152,7 +152,7 @@ void ORAAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A | Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 void ORAAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
@@ -162,7 +162,7 @@ void ORAAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
 	Cycles--;
 	BYTE Value = CPU.ReadByte_Absolute(Cycles, memory, Address);
 	CPU.A = CPU.A | Value;
-	CPU.SetStatus_ZN();
+	CPU.SetStatus_ZN(CPU.A);
 }
 
 // Bit Test Instruction

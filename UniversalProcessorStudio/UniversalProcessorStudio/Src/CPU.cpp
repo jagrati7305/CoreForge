@@ -56,10 +56,10 @@ BYTE cpu::ReadByte_Absolute(s32& Cycles, mem& memory, WORD Address)
     return Data;
 }
 
-void cpu::SetStatus_ZN()
+void cpu::SetStatus_ZN(BYTE Value)
 {
-    Z = (A == 0);
-    N = (A & 0b10000000) != 0;
+    Z = (Value == 0);
+    N = (Value & 0b10000000) != 0;
 }
 
 s32 cpu::Execute(s32 Cycles, mem& memory)
