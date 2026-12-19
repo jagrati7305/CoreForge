@@ -61,6 +61,64 @@ void cpu::SetStatus_ZN(BYTE Value)
     Z = (Value == 0);
     N = (Value & 0b10000000) != 0;
 }
+/* Addressing Mode */
+/* 1. Immediate Addressing Mode */
+
+/* 2. Zero Page Addressing Mode */
+WORD cpu::AM_ZeroPage(s32& Cycles, mem& memory)
+{
+	WORD ZeroPageAddress = FetchByte(Cycles, memory);
+	return ZeroPageAddress;
+}
+
+/* 3. Zero Page X Addressing Mode */
+WORD cpu ::AM_ZeroPage_X(s32& Cycles, mem& memory)
+{
+	WORD ZeroPageAddress = FetchByte(Cycles, memory);
+	ZeroPageAddress = ZeroPageAddress + X;
+	Cycles--;
+	return ZeroPageAddress;
+}
+
+/* 4. Zero Page Y Addressing Mode */
+WORD cpu ::AM_ZeroPage_Y(s32& Cycles, mem& memory)
+{
+	WORD ZeroPageAddress = FetchByte(Cycles, memory);
+	ZeroPageAddress = ZeroPageAddress + Y;
+	Cycles--;
+	return ZeroPageAddress;
+}
+
+/* 5. Absolute Addressing Mode */
+WORD cpu ::AM_Absolute(s32& Cycles, mem& memory)
+{
+	WORD AbsoluteAddress = FetchWord(Cycles, memory);
+	return AbsoluteAddress;
+}
+
+/* 6. Absolute X Addressing Mode */
+WORD cpu::AM_Absolute_X(s32& Cycles, mem& memory)
+{
+	WORD Address = FetchWord(Cycles, memory);
+	WORD AbsoluteAddress = Address + X;
+	if (X >= 0xFF)
+	{
+		Cycles--;
+	}
+	return AbsoluteAddress;
+}
+
+/* 7. Absolute Y Addressing Mode */
+WORD cpu ::AM_Absolute_Y(s32& Cycles, mem& memory)
+{
+	WORD Address = FetchWord(Cycles, memory);
+	WORD AbsoluteAddress = Address + Y;
+	if (Y >= 0xFF)
+	{
+		Cycles--;
+	}
+	return AbsoluteAddress;
+}
 
 s32 cpu::Execute(s32 Cycles, mem& memory)
 {

@@ -11,48 +11,36 @@ void LDAImmediate(cpu& CPU, s32& Cycles, mem& memory)
 
 void LDAZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage(Cycles, memory);
 	CPU.A = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.SetStatus_ZN(CPU.A);
 }
 
 void LDAZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
-	ZeroPageAddress = ZeroPageAddress + CPU.X;
-	Cycles--;
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage_X(Cycles, memory);
 	CPU.A = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.SetStatus_ZN(CPU.A);
 }
 
 void LDAAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
-   	WORD Address = CPU.FetchWord(Cycles, memory);
-	CPU.A = CPU.ReadByte_Absolute(Cycles, memory, Address);
+	WORD AbsoluteAddress = CPU.AM_Absolute(Cycles, memory);
+	CPU.A = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
 	CPU.SetStatus_ZN(CPU.A);
 }
 
 void LDAAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	WORD AbsAddressX = Address + CPU.X;
-	if (AbsAddressX - Address >= 0xFF)
-	{
-		Cycles--;
-	}
-	CPU.A = CPU.ReadByte_Absolute(Cycles, memory, AbsAddressX);
+	WORD AbsoluteAddress = CPU.AM_Absolute_X(Cycles, memory);
+	CPU.A = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
 	CPU.SetStatus_ZN(CPU.A);
 }
 
 void LDAAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	WORD AbsAddressY = Address + CPU.Y;
-	if (AbsAddressY - Address >= 0xFF)
-	{
-		Cycles--;
-	}
-	CPU.A = CPU.ReadByte_Absolute(Cycles, memory, AbsAddressY);
+	WORD AbsoluteAddress = CPU.AM_Absolute_Y(Cycles, memory);
+	CPU.A = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
 	CPU.SetStatus_ZN(CPU.A);
 }
 
@@ -66,36 +54,29 @@ void LDXImmediate(cpu& CPU, s32& Cycles, mem& memory)
 
 void LDXZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage(Cycles, memory);
 	CPU.X = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.SetStatus_ZN(CPU.X);
 }
 
 void LDXZeroPageY(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
-	ZeroPageAddress = ZeroPageAddress + CPU.Y;
-	Cycles--;
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage_Y(Cycles, memory);
 	CPU.X = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.SetStatus_ZN(CPU.X);
 }
 
 void LDXAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	CPU.X = CPU.ReadByte_Absolute(Cycles, memory, Address);
+	WORD AbsoluteAddress = CPU.AM_Absolute(Cycles, memory);
+	CPU.X = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
 	CPU.SetStatus_ZN(CPU.X);
 }
 
 void LDXAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	Address = Address + CPU.Y;
-	if (CPU.Y >= 0xFF)
-	{
-		Cycles--;
-	}
-	CPU.X = CPU.ReadByte_Absolute(Cycles, memory, Address);
+	WORD AbsoluteAddress = CPU.AM_Absolute_Y(Cycles, memory);
+	CPU.X = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
 	CPU.SetStatus_ZN(CPU.X);
 }
 
@@ -109,35 +90,28 @@ void LDYImmediate(cpu& CPU, s32& Cycles, mem& memory)
 
 void LDYZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage(Cycles, memory);
 	CPU.Y = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.SetStatus_ZN(CPU.Y);
 }
 
 void LDYZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
-	ZeroPageAddress = ZeroPageAddress + CPU.X;
-	Cycles--;
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage_X(Cycles, memory);
 	CPU.Y = CPU.ReadByte_ZeroPage(Cycles, memory, ZeroPageAddress);
 	CPU.SetStatus_ZN(CPU.Y);
 }
 void LDYAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	CPU.Y = CPU.ReadByte_Absolute(Cycles, memory, Address);
+	WORD AbsoluteAddress = CPU.AM_Absolute(Cycles, memory);
+	CPU.Y = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
 	CPU.SetStatus_ZN(CPU.Y);
 }
 
 void LDYAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	Address = Address + CPU.X;
-	if (CPU.X >= 0xFF)
-	{
-		Cycles--;
-	}
-	CPU.Y = CPU.ReadByte_Absolute(Cycles, memory, Address);
+	WORD AbsoluteAddress = CPU.AM_Absolute_X(Cycles, memory);
+	CPU.Y = CPU.ReadByte_Absolute(Cycles, memory, AbsoluteAddress);
 	CPU.SetStatus_ZN(CPU.Y);
 }
 

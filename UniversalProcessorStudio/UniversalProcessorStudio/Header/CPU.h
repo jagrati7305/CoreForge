@@ -35,4 +35,25 @@ struct cpu
 
 	// Load Status Flags
 	void SetStatus_ZN(BYTE Value);
- };
+
+	/* Addressing Modes */
+	/* 1. Immediate Addressing Mode */
+
+	/* 2. Zero Page Addressing Mode */
+	WORD AM_ZeroPage(s32& Cycles, mem& memmory);
+
+	/* 3. Zero Page X Addressing Mode */
+	WORD AM_ZeroPage_X(s32& Cycles, mem& memory);
+
+	/* 4. Zero Page Y Addressing Mode */
+	WORD AM_ZeroPage_Y(s32& Cycles, mem& memory);
+
+	/* 5. Absolute Addressing Mode */
+	WORD AM_Absolute(s32& Cycles, mem& memory);
+
+	/* 6. Absolute X Addressing Mode */
+	WORD AM_Absolute_X(s32& Cycles, mem& memory);
+
+	/* 7. Absolute Y Addressing Mode */
+	WORD AM_Absolute_Y(s32& Cycles, mem& memory);
+};
