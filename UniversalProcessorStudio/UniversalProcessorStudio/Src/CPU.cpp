@@ -56,9 +56,20 @@ BYTE cpu::ReadByte_Absolute(s32& Cycles, mem& memory, WORD Address)
     return Data;
 }
 
+/* Write 1 Byte to the Memory */
+
 void cpu::WriteByte(BYTE Value, s32& Cycles, WORD Address, mem& memory)
 {
 	memory[Address] = Value;
+	Cycles--;
+}
+
+/* Write 2 Byte to the Memory */
+void cpu::WriteWord(WORD Value, s32& Cycles, WORD Address, mem& memory)
+{
+	memory[Address] = Value && 0xFF;
+	Cycles--;
+	memory[Address + 1] = (Value >> 8);
 	Cycles--;
 }
 
@@ -115,6 +126,15 @@ WORD cpu::AM_Absolute_X(s32& Cycles, mem& memory)
 	return AbsoluteAddress;
 }
 
+/* -- Absolute X Addressing Mode for Store Instructions */
+WORD cpu::AM_Absolute_X_mem(s32& Cycles, mem& memory)
+{
+	WORD Address = FetchWord(Cycles, memory);
+	WORD AbsoluteAddress = Address + X;
+	Cycles--;
+	return AbsoluteAddress;
+}
+
 /* 7. Absolute Y Addressing Mode */
 WORD cpu ::AM_Absolute_Y(s32& Cycles, mem& memory)
 {
@@ -124,6 +144,15 @@ WORD cpu ::AM_Absolute_Y(s32& Cycles, mem& memory)
 	{
 		Cycles--;
 	}
+	return AbsoluteAddress;
+}
+
+/* -- Absolute Y Addressing Mode for Store Instructions */
+WORD cpu::AM_Absolute_Y_mem(s32& Cycles, mem& memory)
+{
+	WORD Address = FetchWord(Cycles, memory);
+	WORD AbsoluteAddress = Address + Y;
+	Cycles--;
 	return AbsoluteAddress;
 }
 

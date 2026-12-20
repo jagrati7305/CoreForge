@@ -110,7 +110,7 @@ void STORETEST::StoreRegisterTestAbsolute_X(BYTE OpcodeToTest, BYTE cpu::* Regis
 	MEM[0xFFFE] = 0x11;
 	MEM[0x1185] = 0x13;
 
-	constexpr s32 EXPECTED_CYCLES = 4;
+	constexpr s32 EXPECTED_CYCLES = 5;
 	cpu CPUCopy = CPU;
 
 	// when:
@@ -133,7 +133,7 @@ void STORETEST::StoreRegisterTestAbsolute_Y(BYTE OpcodeToTest, BYTE cpu::* Regis
 	MEM[0xFFFE] = 0x11;
 	MEM[0x1185] = 0x13;
 
-	constexpr s32 EXPECTED_CYCLES = 4;
+	constexpr s32 EXPECTED_CYCLES = 5;
 	cpu CPUCopy = CPU;
 
 	// when:

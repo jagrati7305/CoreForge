@@ -32,6 +32,7 @@ struct cpu
 	BYTE ReadByte_Absolute(s32& Cycles, mem& memory, WORD Address);
 
 	void WriteByte(BYTE Value,s32& Cycles, WORD Address, mem& memory);
+	void WriteWord(WORD Value, s32& Cycles, WORD Address, mem& memory);
 
 	s32 Execute(s32 Cycles, mem& memory);
 
@@ -55,7 +56,9 @@ struct cpu
 
 	/* 6. Absolute X Addressing Mode */
 	WORD AM_Absolute_X(s32& Cycles, mem& memory);
+	WORD AM_Absolute_X_mem(s32& Cycles, mem& memory);
 
 	/* 7. Absolute Y Addressing Mode */
 	WORD AM_Absolute_Y(s32& Cycles, mem& memory);
+	WORD AM_Absolute_Y_mem(s32& Cycles, mem& memory);
 };

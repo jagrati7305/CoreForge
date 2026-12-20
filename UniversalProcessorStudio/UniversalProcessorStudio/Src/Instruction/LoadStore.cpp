@@ -137,13 +137,13 @@ void STAAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 
 void STAAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD AbsoluteAddress = CPU.AM_Absolute_X(Cycles, memory);
+	WORD AbsoluteAddress = CPU.AM_Absolute_X_mem(Cycles, memory);
 	CPU.WriteByte(CPU.A, Cycles, AbsoluteAddress, memory);
 }
 
 void STAAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD AbsoluteAddress = CPU.AM_Absolute_Y(Cycles, memory);
+	WORD AbsoluteAddress = CPU.AM_Absolute_Y_mem(Cycles, memory);
 	CPU.WriteByte(CPU.A, Cycles, AbsoluteAddress, memory);
 }
 
