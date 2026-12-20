@@ -109,11 +109,16 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
+    <ClInclude Include="StoreTests\StoreTests.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="LoadStoreTests\LDATests.cpp" />
     <ClCompile Include="LoadStoreTests\LDXTests.cpp" />
     <ClCompile Include="LoadStoreTests\LDYTests.cpp" />
+    <ClCompile Include="StoreTests\STATests.cpp" />
+    <ClCompile Include="StoreTests\StoreTests.cpp" />
+    <ClCompile Include="StoreTests\STXTests.cpp" />
+    <ClCompile Include="StoreTests\STYTests.cpp" />
     <ClCompile Include="test.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

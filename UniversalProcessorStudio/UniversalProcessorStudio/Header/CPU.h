@@ -40,7 +40,7 @@ struct cpu
 	/* 1. Immediate Addressing Mode */
 
 	/* 2. Zero Page Addressing Mode */
-	WORD AM_ZeroPage(s32& Cycles, mem& memmory);
+	WORD AM_ZeroPage(s32& Cycles, mem& memory);
 
 	/* 3. Zero Page X Addressing Mode */
 	WORD AM_ZeroPage_X(s32& Cycles, mem& memory);

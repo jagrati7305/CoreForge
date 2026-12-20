@@ -1,7 +1,7 @@
 #include "../pch.h"
 #include "../../../UniversalProcessorStudio/UniversalProcessorStudio/Header/CPU.h"
 
-class TEST : public testing::Test
+class LDATest : public testing::Test
 {
 public:
 	cpu CPU;
@@ -28,7 +28,7 @@ static void VerifyUnmodifiedFlagsfromLDA(
 	EXPECT_EQ(CPU.V, CPUCopy.V);
 }
 
-TEST_F(TEST, TheCPUDoesNothingWhenWeExecuteZeroCycles)
+TEST_F(LDATest, TheCPUDoesNothingWhenWeExecuteZeroCycles)
 {
 	//given :
 	constexpr s32 NUM_CYCLES = 0;
@@ -40,7 +40,7 @@ TEST_F(TEST, TheCPUDoesNothingWhenWeExecuteZeroCycles)
 	EXPECT_EQ(NumberofCyclesUsed, 0x00);
 }
 
-TEST_F(TEST, TheCPUCanExecuteMoreCyclesThanRequestedIfRequiredByTheInstruction)
+TEST_F(LDATest, TheCPUCanExecuteMoreCyclesThanRequestedIfRequiredByTheInstruction)
 {
 	// given:
 	MEM[0xFFFC] = INS_LDA_IM;  // Data to load
@@ -53,7 +53,7 @@ TEST_F(TEST, TheCPUCanExecuteMoreCyclesThanRequestedIfRequiredByTheInstruction)
 	EXPECT_EQ(NumberofCyclesUsed, 0x02);
 }
 
-TEST_F(TEST, LDAImmediateCanLoadValueIntoTheRegister)
+TEST_F(LDATest, LDAImmediateCanLoadValueIntoTheRegister)
 {
 	// given:
 	MEM[0xFFFC] = INS_LDA_IM;  // Data to load
@@ -71,7 +71,7 @@ TEST_F(TEST, LDAImmediateCanLoadValueIntoTheRegister)
 	VerifyUnmodifiedFlagsfromLDA(CPU, CPUCopy);
 }
 
-TEST_F(TEST, LDAImmediateCanAffectTheZeroFlag)
+TEST_F(LDATest, LDAImmediateCanAffectTheZeroFlag)
 {
 	// given:
 	MEM[0xFFFC] = INS_LDA_IM;  // Data to load
@@ -89,7 +89,7 @@ TEST_F(TEST, LDAImmediateCanAffectTheZeroFlag)
 	VerifyUnmodifiedFlagsfromLDA(CPU, CPUCopy);
 }
 
-TEST_F(TEST, LDAImmediateCanAffectTheNegativeFlag)
+TEST_F(LDATest, LDAImmediateCanAffectTheNegativeFlag)
 {
 	// given:
 	MEM[0xFFFC] = INS_LDA_IM;  // Data to load
@@ -108,7 +108,7 @@ TEST_F(TEST, LDAImmediateCanAffectTheNegativeFlag)
 }
 
 
-TEST_F(TEST, LDAZeroPageCanLoadValueIntoTheRegister)
+TEST_F(LDATest, LDAZeroPageCanLoadValueIntoTheRegister)
 {
 	// given:
 	MEM[0xFFFC] = INS_LDA_ZP;  // Data to load
@@ -127,7 +127,7 @@ TEST_F(TEST, LDAZeroPageCanLoadValueIntoTheRegister)
 	VerifyUnmodifiedFlagsfromLDA(CPU, CPUCopy);
 }
 
-TEST_F(TEST, LDAZeroPageXCanLoadValueIntoTheRegister)
+TEST_F(LDATest, LDAZeroPageXCanLoadValueIntoTheRegister)
 {
 	// given:
 	CPU.X = 0xFF;
@@ -147,7 +147,7 @@ TEST_F(TEST, LDAZeroPageXCanLoadValueIntoTheRegister)
 	VerifyUnmodifiedFlagsfromLDA(CPU, CPUCopy);
 }
 
-TEST_F(TEST, LDAAbsoluteCanLoadValueIntoTheRegister)
+TEST_F(LDATest, LDAAbsoluteCanLoadValueIntoTheRegister)
 {
 	//given:
 	MEM[0xFFFC] = INS_LDA_ABS;
@@ -167,7 +167,7 @@ TEST_F(TEST, LDAAbsoluteCanLoadValueIntoTheRegister)
 	VerifyUnmodifiedFlagsfromLDA(CPU, CPUCopy);
 }
 
-TEST_F(TEST, LDAAbsoluteXCanLoadValueIntoTheRegister)
+TEST_F(LDATest, LDAAbsoluteXCanLoadValueIntoTheRegister)
 {
 	//given:
 	CPU.X = 5;
@@ -188,7 +188,7 @@ TEST_F(TEST, LDAAbsoluteXCanLoadValueIntoTheRegister)
 
 }
 
-TEST_F(TEST, LDAAbsoluteXCanLoadValueIntoTheRegisterWhenItCrossesPage)
+TEST_F(LDATest, LDAAbsoluteXCanLoadValueIntoTheRegisterWhenItCrossesPage)
 {
 	//given:
 	CPU.X = 0xFF;
@@ -208,7 +208,7 @@ TEST_F(TEST, LDAAbsoluteXCanLoadValueIntoTheRegisterWhenItCrossesPage)
 	EXPECT_EQ(NumberofCyclesUsed, 0x05);
 }
 
-TEST_F(TEST, LDAAbsoluteYCanLoadValueIntoTheRegister)
+TEST_F(LDATest, LDAAbsoluteYCanLoadValueIntoTheRegister)
 {
 	//given:
 	CPU.Y = 5;
@@ -229,7 +229,7 @@ TEST_F(TEST, LDAAbsoluteYCanLoadValueIntoTheRegister)
 
 }
 
-TEST_F(TEST, LDAAbsoluteYCanLoadValueIntoTheRegisterWhenItCrossesPage)
+TEST_F(LDATest, LDAAbsoluteYCanLoadValueIntoTheRegisterWhenItCrossesPage)
 {
 	//given:
 	CPU.Y = 0xFF;

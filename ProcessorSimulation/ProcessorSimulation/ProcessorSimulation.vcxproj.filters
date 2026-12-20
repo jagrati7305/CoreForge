@@ -6,11 +6,31 @@
     <ClCompile Include="LoadStoreTests\LDATests.cpp" />
     <ClCompile Include="LoadStoreTests\LDXTests.cpp" />
     <ClCompile Include="LoadStoreTests\LDYTests.cpp" />
+    <ClCompile Include="StoreTests\STATests.cpp">
+      <Filter>StoreTests</Filter>
+    </ClCompile>
+    <ClCompile Include="StoreTests\StoreTests.cpp">
+      <Filter>StoreTests</Filter>
+    </ClCompile>
+    <ClCompile Include="StoreTests\STXTests.cpp">
+      <Filter>StoreTests</Filter>
+    </ClCompile>
+    <ClCompile Include="StoreTests\STYTests.cpp">
+      <Filter>StoreTests</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
+    <ClInclude Include="StoreTests\StoreTests.h">
+      <Filter>StoreTests</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="StoreTests">
+      <UniqueIdentifier>{ba95f8f8-7aaf-4a72-85d2-66a53f3f16f9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
 </Project>

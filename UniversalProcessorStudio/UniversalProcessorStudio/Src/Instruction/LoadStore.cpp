@@ -116,89 +116,85 @@ void LDYAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 }
 
 // Store Accumulator Instructions
+
 void STAZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage(Cycles, memory);
 	memory[ZeroPageAddress] = CPU.A;
 	Cycles--;
 }
 
 void STAZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
-	ZeroPageAddress = ZeroPageAddress + CPU.X;
-	Cycles--;
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage_X(Cycles, memory);
 	memory[ZeroPageAddress] = CPU.A;
 	Cycles--;
 }
 
 void STAAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	memory[Address] = CPU.A;
+	WORD AbsoluteAddress = CPU.AM_Absolute(Cycles, memory);
+	memory[AbsoluteAddress] = CPU.A;
 	Cycles--;
 }
 
 void STAAbsoluteX(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	Address = Address + CPU.X;
-	Cycles--;
-	memory[Address] = CPU.A;
+	WORD AbsoluteAddress = CPU.AM_Absolute_X(Cycles, memory);
+	memory[AbsoluteAddress] = CPU.A;
 	Cycles--;
 }
 
 void STAAbsoluteY(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	Address = Address + CPU.Y;
-	Cycles--;
-	memory[Address] = CPU.A;
+	WORD AbsoluteAddress = CPU.AM_Absolute_Y(Cycles, memory);
+	memory[AbsoluteAddress] = CPU.A;
 	Cycles--;
 }
 
+// STX Instructions
+
 void STXZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage(Cycles, memory);
 	memory[ZeroPageAddress] = CPU.X;
 	Cycles--;
 }
 
 void STXZeroPageY(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
-	ZeroPageAddress = ZeroPageAddress + CPU.Y;
-	Cycles--;
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage_Y(Cycles, memory);
 	memory[ZeroPageAddress] = CPU.X;
 	Cycles--;
 }
 
 void STXAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	memory[Address] = CPU.X;
+	WORD AbsoluteAddress = CPU.AM_Absolute(Cycles, memory);
+	memory[AbsoluteAddress] = CPU.X;
 	Cycles--;
 }
 
+
+/* STY INSTRUCTION*/
+
 void STYZeroPage(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage(Cycles, memory);
 	memory[ZeroPageAddress] = CPU.Y;
 	Cycles--;
 }
 
 void STYZeroPageX(cpu& CPU, s32& Cycles, mem& memory)
 {
-	BYTE ZeroPageAddress = CPU.FetchByte(Cycles, memory);
-	ZeroPageAddress = ZeroPageAddress + CPU.X;
-	Cycles--;
+	BYTE ZeroPageAddress = CPU.AM_ZeroPage_X(Cycles, memory);
 	memory[ZeroPageAddress] = CPU.Y;
 	Cycles--;
 }
 
 void STYAbsolute(cpu& CPU, s32& Cycles, mem& memory)
 {
-	WORD Address = CPU.FetchWord(Cycles, memory);
-	memory[Address] = CPU.Y;
+	WORD AbsoluteAddress = CPU.AM_Absolute(Cycles, memory);
+	memory[AbsoluteAddress] = CPU.Y;
 	Cycles--;
 }
