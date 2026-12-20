@@ -31,6 +31,8 @@ struct cpu
 
 	BYTE ReadByte_Absolute(s32& Cycles, mem& memory, WORD Address);
 
+	void WriteByte(BYTE Value,s32& Cycles, WORD Address, mem& memory);
+
 	s32 Execute(s32 Cycles, mem& memory);
 
 	// Load Status Flags

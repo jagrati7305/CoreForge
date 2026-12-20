@@ -56,11 +56,18 @@ BYTE cpu::ReadByte_Absolute(s32& Cycles, mem& memory, WORD Address)
     return Data;
 }
 
+void cpu::WriteByte(BYTE Value, s32& Cycles, WORD Address, mem& memory)
+{
+	memory[Address] = Value;
+	Cycles--;
+}
+
 void cpu::SetStatus_ZN(BYTE Value)
 {
     Z = (Value == 0);
     N = (Value & 0b10000000) != 0;
 }
+
 /* Addressing Mode */
 /* 1. Immediate Addressing Mode */
 
