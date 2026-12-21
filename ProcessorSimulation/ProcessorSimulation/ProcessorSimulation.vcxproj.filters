@@ -3,9 +3,6 @@
   <ItemGroup>
     <ClCompile Include="test.cpp" />
     <ClCompile Include="pch.cpp" />
-    <ClCompile Include="LoadStoreTests\LDATests.cpp" />
-    <ClCompile Include="LoadStoreTests\LDXTests.cpp" />
-    <ClCompile Include="LoadStoreTests\LDYTests.cpp" />
     <ClCompile Include="StoreTests\STATests.cpp">
       <Filter>StoreTests</Filter>
     </ClCompile>
@@ -18,11 +15,26 @@
     <ClCompile Include="StoreTests\STYTests.cpp">
       <Filter>StoreTests</Filter>
     </ClCompile>
+    <ClCompile Include="LoadTests\LDATests.cpp">
+      <Filter>LoadTests</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadTests\LDXTests.cpp">
+      <Filter>LoadTests</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadTests\LDYTests.cpp">
+      <Filter>LoadTests</Filter>
+    </ClCompile>
+    <ClCompile Include="Jump&amp;CallTests\Jump&amp;CallTests.cpp">
+      <Filter>Jump&amp;CallTests</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
     <ClInclude Include="StoreTests\StoreTests.h">
       <Filter>StoreTests</Filter>
+    </ClInclude>
+    <ClInclude Include="Jump&amp;CallTests\Jump&amp;CallTests.h">
+      <Filter>Jump&amp;CallTests</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -31,6 +43,12 @@
   <ItemGroup>
     <Filter Include="StoreTests">
       <UniqueIdentifier>{ba95f8f8-7aaf-4a72-85d2-66a53f3f16f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="LoadTests">
+      <UniqueIdentifier>{ec4cf44d-98f9-4b8e-95c2-973583eb81ce}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Jump&amp;CallTests">
+      <UniqueIdentifier>{06d964c9-251d-47aa-96ac-92ed4afb7ae8}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

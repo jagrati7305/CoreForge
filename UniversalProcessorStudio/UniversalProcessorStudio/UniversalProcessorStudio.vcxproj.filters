@@ -54,6 +54,9 @@
     <ClCompile Include="Src\Instruction\StatusFlag.cpp">
       <Filter>Source Files\Instructions</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Instruction\Stack_Operations.cpp">
+      <Filter>Source Files\Instructions</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Header\CPU.h">
@@ -87,6 +90,9 @@
       <Filter>Header Files\Instructions</Filter>
     </ClInclude>
     <ClInclude Include="Header\Instruction\StatusFlag.h">
+      <Filter>Header Files\Instructions</Filter>
+    </ClInclude>
+    <ClInclude Include="Header\Instruction\Stack_Operations.h">
       <Filter>Header Files\Instructions</Filter>
     </ClInclude>
   </ItemGroup>

@@ -38,22 +38,31 @@ WORD cpu::FetchWord(s32& Cycles, mem& memory)
     return (static_cast<WORD>(HigherByte) << 8) | LowerByte;
 }
 
-BYTE cpu::ReadByte_ZeroPage(s32& Cycles, mem& memory, BYTE Address)
+BYTE cpu::ReadByte_ZeroPage(s32& Cycles, mem& memory, BYTE ZeroPageAddress)
 {
-    BYTE Data = memory[Address];
+    BYTE Data = memory[ZeroPageAddress];
 
     Cycles--;
 
     return Data;
 }
 
-BYTE cpu::ReadByte_Absolute(s32& Cycles, mem& memory, WORD Address)
+BYTE cpu::ReadByte_Absolute(s32& Cycles, mem& memory, WORD AbsoluteAddress)
 {
-    BYTE Data = memory[Address];
+    BYTE Data = memory[AbsoluteAddress];
 
     Cycles--;
 
     return Data;
+}
+
+WORD cpu::ReadWord(s32& Cycles, mem& memory, WORD Address)
+{
+	BYTE LowerByteofData = memory[Address];
+	BYTE HigherByteofData = memory[Address + 1];
+
+	Cycles = Cycles - 2;
+	return (static_cast<WORD>(HigherByteofData) << 8) | LowerByteofData;
 }
 
 /* Write 1 Byte to the Memory */
@@ -67,7 +76,7 @@ void cpu::WriteByte(BYTE Value, s32& Cycles, WORD Address, mem& memory)
 /* Write 2 Byte to the Memory */
 void cpu::WriteWord(WORD Value, s32& Cycles, WORD Address, mem& memory)
 {
-	memory[Address] = Value && 0xFF;
+	memory[Address] = Value & 0xFF;
 	Cycles--;
 	memory[Address + 1] = (Value >> 8);
 	Cycles--;
@@ -547,8 +556,14 @@ s32 cpu::Execute(s32 Cycles, mem& memory)
 			case INS_JMP_ABS:
 				JMPAbsolute(*this, Cycles, memory);
 				break;
+			case INS_JMP_IND:
+				JMPIndirect(*this, Cycles, memory);
+				break;
 			case INS_JSR_ABS:
 				JSRAbsolute(*this, Cycles, memory);
+				break;
+			case INS_RTS:
+				RTS(*this, Cycles, memory);
 				break;
             default:
                 printf("Instruction not allowed");

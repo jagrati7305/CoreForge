@@ -149,6 +149,7 @@
     <ClCompile Include="Src\Instruction\Logical_Instruction.cpp" />
     <ClCompile Include="Src\Instruction\RegisterTransfer.cpp" />
     <ClCompile Include="Src\Instruction\Shift.cpp" />
+    <ClCompile Include="Src\Instruction\Stack_Operations.cpp" />
     <ClCompile Include="Src\Instruction\StatusFlag.cpp" />
     <ClCompile Include="Src\main.cpp" />
     <ClCompile Include="Src\memory.cpp" />
@@ -162,6 +163,7 @@
     <ClInclude Include="Header\Instruction\Logical_Instruction.h" />
     <ClInclude Include="Header\Instruction\RegisterTransfer.h" />
     <ClInclude Include="Header\Instruction\Shift.h" />
+    <ClInclude Include="Header\Instruction\Stack_Operations.h" />
     <ClInclude Include="Header\Instruction\StatusFlag.h" />
     <ClInclude Include="Header\Memory.h" />
     <ClInclude Include="Header\Types.h" />

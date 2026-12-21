@@ -155,7 +155,9 @@ INS_ROR_ABSX = 0x7E;
 // Jump & Call Instructions
 static constexpr BYTE
 INS_JMP_ABS = 0x4C,
-INS_JSR_ABS = 0x20;
+INS_JMP_IND = 0x6C,
+INS_JSR_ABS = 0x20,
+INS_RTS = 0x60; // Implied Addressing Mode
 
 // Status Flag 
 static constexpr BYTE

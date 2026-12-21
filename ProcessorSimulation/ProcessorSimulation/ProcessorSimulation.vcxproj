@@ -48,7 +48,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Console</SubSystem>
       <AdditionalLibraryDirectories>C:\Users\Asus\Desktop\ARM\CoreForge\UniversalProcessorStudio\UniversalProcessorStudio\x64\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>CPU.obj;memory.obj;Inc&amp;Dec.obj;Jump&amp;Call.obj;LoadStore.obj;Logical_Instruction.obj;RegisterTransfer.obj;Shift.obj;StatusFlag.obj;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>CPU.obj;memory.obj;Inc&amp;Dec.obj;Jump&amp;Call.obj;LoadStore.obj;Logical_Instruction.obj;RegisterTransfer.obj;Shift.obj;StatusFlag.obj;Jump&amp;Call.obj;Stack_Operations.obj;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -66,7 +66,7 @@
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Console</SubSystem>
       <AdditionalLibraryDirectories>C:\Users\Asus\Desktop\ARM\CoreForge\UniversalProcessorStudio\UniversalProcessorStudio\x64\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>CPU.obj;memory.obj;Inc&amp;Dec.obj;Jump&amp;Call.obj;LoadStore.obj;Logical_Instruction.obj;RegisterTransfer.obj;Shift.obj;StatusFlag.obj;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>CPU.obj;memory.obj;Inc&amp;Dec.obj;Jump&amp;Call.obj;LoadStore.obj;Logical_Instruction.obj;RegisterTransfer.obj;Shift.obj;StatusFlag.obj;Jump&amp;Call.obj;Stack_Operations.obj;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -85,7 +85,7 @@
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <AdditionalLibraryDirectories>C:\Users\Asus\Desktop\ARM\CoreForge\UniversalProcessorStudio\UniversalProcessorStudio\x64\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>CPU.obj;memory.obj;Inc&amp;Dec.obj;Jump&amp;Call.obj;LoadStore.obj;Logical_Instruction.obj;RegisterTransfer.obj;Shift.obj;StatusFlag.obj;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>CPU.obj;memory.obj;Inc&amp;Dec.obj;Jump&amp;Call.obj;LoadStore.obj;Logical_Instruction.obj;RegisterTransfer.obj;Shift.obj;StatusFlag.obj;Jump&amp;Call.obj;Stack_Operations.obj;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -104,17 +104,19 @@
       <OptimizeReferences>true</OptimizeReferences>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <AdditionalLibraryDirectories>C:\Users\Asus\Desktop\ARM\CoreForge\UniversalProcessorStudio\UniversalProcessorStudio\x64\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>CPU.obj;memory.obj;Inc&amp;Dec.obj;Jump&amp;Call.obj;LoadStore.obj;Logical_Instruction.obj;RegisterTransfer.obj;Shift.obj;StatusFlag.obj;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>CPU.obj;memory.obj;Inc&amp;Dec.obj;Jump&amp;Call.obj;LoadStore.obj;Logical_Instruction.obj;RegisterTransfer.obj;Shift.obj;StatusFlag.obj;Jump&amp;Call.obj;Stack_Operations.obj;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Jump&amp;CallTests\Jump&amp;CallTests.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="StoreTests\StoreTests.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="LoadStoreTests\LDATests.cpp" />
-    <ClCompile Include="LoadStoreTests\LDXTests.cpp" />
-    <ClCompile Include="LoadStoreTests\LDYTests.cpp" />
+    <ClCompile Include="Jump&amp;CallTests\Jump&amp;CallTests.cpp" />
+    <ClCompile Include="LoadTests\LDATests.cpp" />
+    <ClCompile Include="LoadTests\LDXTests.cpp" />
+    <ClCompile Include="LoadTests\LDYTests.cpp" />
     <ClCompile Include="StoreTests\STATests.cpp" />
     <ClCompile Include="StoreTests\StoreTests.cpp" />
     <ClCompile Include="StoreTests\STXTests.cpp" />
