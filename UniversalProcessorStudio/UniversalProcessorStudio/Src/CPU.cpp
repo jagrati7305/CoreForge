@@ -6,6 +6,7 @@
 #include "../Header/Instruction/Logical_Instruction.h"
 #include "../Header/Instruction/StatusFlag.h"
 #include "../Header/Instruction/Shift.h"
+#include "../Header/Instruction/Stack_Operations.h"
 #include <cstdio>
 
 void cpu::Reset(mem& memory)
@@ -564,6 +565,26 @@ s32 cpu::Execute(s32 Cycles, mem& memory)
 				break;
 			case INS_RTS:
 				RTS(*this, Cycles, memory);
+				break;
+
+			//stack Instructions
+			case INS_TSX:
+				TSX(*this, Cycles);
+				break;
+			case INS_TXS:
+				TXS(*this, Cycles);
+				break;
+			case INS_PHA:
+				PHA(*this, Cycles, memory);
+				break;
+			case INS_PHP:
+				PHP(*this, Cycles, memory);
+				break;
+			case INS_PLA:
+				PLA(*this, Cycles, memory);
+				break;
+			case INS_PLP:
+				PLP(*this, Cycles, memory);
 				break;
             default:
                 printf("Instruction not allowed");

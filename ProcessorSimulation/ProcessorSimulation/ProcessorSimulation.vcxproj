@@ -110,6 +110,7 @@
   <ItemGroup>
     <ClInclude Include="Jump&amp;CallTests\Jump&amp;CallTests.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="StackTests\StackTests.h" />
     <ClInclude Include="StoreTests\StoreTests.h" />
   </ItemGroup>
   <ItemGroup>
@@ -117,6 +118,7 @@
     <ClCompile Include="LoadTests\LDATests.cpp" />
     <ClCompile Include="LoadTests\LDXTests.cpp" />
     <ClCompile Include="LoadTests\LDYTests.cpp" />
+    <ClCompile Include="StackTests\StackTests.cpp" />
     <ClCompile Include="StoreTests\STATests.cpp" />
     <ClCompile Include="StoreTests\StoreTests.cpp" />
     <ClCompile Include="StoreTests\STXTests.cpp" />

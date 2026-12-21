@@ -27,6 +27,9 @@
     <ClCompile Include="Jump&amp;CallTests\Jump&amp;CallTests.cpp">
       <Filter>Jump&amp;CallTests</Filter>
     </ClCompile>
+    <ClCompile Include="StackTests\StackTests.cpp">
+      <Filter>StackTests</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h" />
@@ -35,6 +38,9 @@
     </ClInclude>
     <ClInclude Include="Jump&amp;CallTests\Jump&amp;CallTests.h">
       <Filter>Jump&amp;CallTests</Filter>
+    </ClInclude>
+    <ClInclude Include="StackTests\StackTests.h">
+      <Filter>StackTests</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -49,6 +55,9 @@
     </Filter>
     <Filter Include="Jump&amp;CallTests">
       <UniqueIdentifier>{06d964c9-251d-47aa-96ac-92ed4afb7ae8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="StackTests">
+      <UniqueIdentifier>{6d7f4cee-eaf9-4e87-83e5-bebd1f897d26}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

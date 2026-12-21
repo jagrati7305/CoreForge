@@ -168,3 +168,12 @@ INS_CLV = 0xB8,
 INS_SEC = 0x38,
 INS_SED = 0xF8,
 INS_SEI = 0x78;
+
+// Stack Operations
+static const BYTE
+INS_TSX = 0xBA,
+INS_TXS = 0x9A,
+INS_PHA = 0x48,
+INS_PHP = 0x08,
+INS_PLA = 0x68,
+INS_PLP = 0x28;
